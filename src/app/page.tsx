@@ -2,8 +2,9 @@ import LinkCard from "@/components/LinkCard";
 import { BlogIcon, GitHubIcon, LinkedInIcon } from "@/components/icons";
 
 const profile = {
-  name: "홍길동",
-  bio: "세계 최강 바이브 코더",
+  name: "로이",
+  bio: "초보 개발자 | AI 개발에 관심이 많아요.",
+  avatarUrl: "https://placehold.co/150x150/orange/white",
 };
 
 const links = [
@@ -14,20 +15,22 @@ const links = [
 
 export default function Home() {
   return (
-    <div className="flex flex-1 items-center justify-center bg-zinc-50 px-4 py-12 font-sans dark:bg-black">
-      <main className="flex w-full max-w-sm flex-col items-center rounded-3xl border border-zinc-200 bg-white px-6 py-10 dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-zinc-300 to-zinc-400 text-2xl font-semibold text-white dark:from-zinc-700 dark:to-zinc-600">
-          {profile.name[0]}
-        </div>
+    <div className="flex flex-1 items-center justify-center bg-gradient-to-b from-[#fff8f0] via-[#ffefdf] to-[#ffe1c6] px-6 py-20 font-sans dark:from-stone-900 dark:via-stone-900 dark:to-black">
+      <main className="flex w-full max-w-md flex-col items-center">
+        <img
+          src={profile.avatarUrl}
+          alt={profile.name}
+          className="h-28 w-28 rounded-full object-cover shadow-[0_10px_30px_rgba(194,120,53,0.25)] ring-4 ring-white/70 dark:ring-white/10"
+        />
 
-        <h1 className="mt-4 text-xl font-bold text-zinc-900 dark:text-zinc-50">
+        <h1 className="mt-6 text-2xl font-bold tracking-tight text-stone-800 dark:text-stone-50">
           {profile.name}
         </h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
           {profile.bio}
         </p>
 
-        <div className="mt-8 flex w-full flex-col gap-3">
+        <div className="mt-12 flex w-full flex-col gap-4">
           {links.map((link) => (
             <LinkCard key={link.label} {...link} />
           ))}
